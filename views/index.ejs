@@ -1,30 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo List APP</title>
-</head>
-<body>
-  <nav>
-    <div class="logo-section">
-      <a href="/">TodoList</a>
-      <p>make your day long</p>
-    </div>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/add-task">Add Task</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact-us">Contact us</a></li>
-    </ul>
-  </nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List APP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo-section">
+        <a href="/" class="logo">TodoList</a>
+        <p>make your day long</p>
+      </div>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/add-task">Add Task</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact-us">Contact us</a></li>
+      </ul>
+    </nav>
 
-  <main>
+    <main>
+      <div class="task-list">
+        <h2>Task List</h2>
+        <ul class="tasks">
+          <li>
+            <a href="">Write 2 page </a>
+            <div>
+              <button class="delete-btn">delete</button>
+              <button class="edit-btn">edit</button>
+            </div>
+          </li>
+          <li>
+            <a href="">Code for 3 hours</a>
+            <div>
+              <button class="delete-btn">delete</button>
+              <button class="edit-btn">edit</button>
+            </div>
+          </li>
+          <li>
+            <a href="">sleep more than 6 hours</a>
+            <div>
+              <button class="delete-btn">delete</button>
+              <button class="edit-btn">edit</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
 
-  </main>
-
-  <footer>
-    
-  </footer>
-</body>
+    <footer>
+      <p>&copy; 2026 TodoList APP. All rights reserved.</p>
+    </footer>
+  </body>
 </html>

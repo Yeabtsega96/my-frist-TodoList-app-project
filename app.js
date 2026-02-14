@@ -3,7 +3,7 @@ const express = require('express');
 const app = express();
 
 // ejs view engine
-app.set('view emgine', 'ejs');
+app.set('view engine', 'ejs');
 // make static folder 'public'
 app.use(express.static('public'));
 
