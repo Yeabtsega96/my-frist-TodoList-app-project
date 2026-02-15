@@ -1,23 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Edit Task</title>
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
+  <%- include('./partials/head.ejs') %>
   <body>
-    <nav>
-      <div class="logo-section">
-        <a href="/" class="logo">TodoList</a>
-        <p>make your day long</p>
-      </div>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/add-task">Add Task</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/contact-us">Contact us</a></li>
-      </ul>
-    </nav>
+    <%- include('./partials/header.ejs') %>
 
     <main>
       <div class="content">
@@ -32,8 +17,6 @@
       </div>
     </main>
 
-    <footer>
-      <p>&copy; 2026 TodoList APP. All rights reserved.</p>
-    </footer>
+    <%- include('./partials/footer.ejs') %>
   </body>
 </html>
