@@ -20,31 +20,26 @@
       </ul>
     </nav>
 
-    <main>
-      <div class="task-list">
+    <main >
+      <div class="task-list content">
         <h2>Task List</h2>
         <ul class="tasks">
+          <% 
+          if(tasks.length > 0) {
+            tasks.forEach(task => {
+          %>
           <li>
-            <a href="">Write 2 page </a>
+            <a href=""><%=task.task%></a>
             <div>
-              <button class="delete-btn">delete</button>
+              <button data-id="<%=task._id%>" class="delete-btn">delete</button>
               <button class="edit-btn">edit</button>
             </div>
+            <p class="created-at"><%=task.createdAt%></p>
           </li>
-          <li>
-            <a href="">Code for 3 hours</a>
-            <div>
-              <button class="delete-btn">delete</button>
-              <button class="edit-btn">edit</button>
-            </div>
-          </li>
-          <li>
-            <a href="">sleep more than 6 hours</a>
-            <div>
-              <button class="delete-btn">delete</button>
-              <button class="edit-btn">edit</button>
-            </div>
-          </li>
+          <%
+            })
+          }
+          %>      
         </ul>
       </div>
     </main>
@@ -52,5 +47,29 @@
     <footer>
       <p>&copy; 2026 TodoList APP. All rights reserved.</p>
     </footer>
+
+
+    <script>
+      const deleteBtn = document.querySelectorAll('.delete-btn');
+
+      deleteBtn.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const endPoint = `/tasks/${btn.dataset.id}`;
+
+        fetch(endPoint, {
+          method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+          window.location.href = data.redirect;
+        })
+        .catch(err => {
+          console.log(err);
+        })
+      })
+    
+      })
+      </script>
   </body>
 </html>

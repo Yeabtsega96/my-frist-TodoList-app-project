@@ -150,6 +150,13 @@ form input[type="text"]:focus {
   justify-content: space-between;
   align-items: center;
   transition: background 0.3s, transform 0.2s;
+  position: relative;
+}
+.task-list li .created-at {
+  position: absolute;
+  left: 20px;
+  bottom: 3px;
+  font-size: 0.6em;
 }
 
 .tasks li:hover {
