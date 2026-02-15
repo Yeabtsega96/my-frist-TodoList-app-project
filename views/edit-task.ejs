@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo-section">
+        <a href="/" class="logo">TodoList</a>
+        <p>make your day long</p>
+      </div>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/add-task">Add Task</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact-us">Contact us</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="content">
+        <h1>Todo List</h1>
+        <h2>Edit Task</h2>
+        <form action="/tasks/<%=task._id%>" method="post">
+          <label>
+            <input type="text" class="task-input" name="task" value="<%=task.task%>" required />
+            <button type="submit" class="update-btn">Update Task</button>
+          </label>
+        </form>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 TodoList APP. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

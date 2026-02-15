@@ -32,7 +32,7 @@
             <a href=""><%=task.task%></a>
             <div>
               <button data-id="<%=task._id%>" class="delete-btn">delete</button>
-              <button class="edit-btn">edit</button>
+              <a href="/tasks/<%= task._id %>/edit" class="edit-btn">edit</a>
             </div>
             <p class="created-at"><%=task.createdAt%></p>
           </li>

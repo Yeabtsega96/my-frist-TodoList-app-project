@@ -24,7 +24,11 @@ app.use(express.static("public"));
 // parse form data
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/", (req, res) => {
+app.get('/', (req, res) => {
+  res.redirect('/tasks');
+})
+
+app.get("/tasks", (req, res) => {
   
   Task.find()
     .sort({ createdAt: -1 })
@@ -46,6 +50,26 @@ app.post('/add-task', (req, res) => {
       console.log(err);
     })
   //console.log(req.body);
+})
+
+app.get('/tasks/:id/edit', (req, res) => {
+  const id = req.params.id;
+  
+  Task.findById(id)
+    .then(result => {
+       res.render('edit-task', { task: result});
+    })
+    .catch(err => {
+      console.log(err);
+    })
+})
+
+app.post('/tasks/:id', (req, res) => {
+  const id= req.params.id;
+  Task.findByIdAndUpdate(id, req.body)
+    .then(result => {
+      res.redirect('/tasks');
+    })
 })
 
 app.delete('/tasks/:id', (req, res) => {
